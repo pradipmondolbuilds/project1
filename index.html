@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Responsive Navbar</title>
+    
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background-color: #111;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #00bcd4;
+}
+
+/* Buttons */
+.btn {
+    padding: 6px 14px;
+    border-radius: 4px;
+}
+
+.login {
+    border: 1px solid white;
+}
+
+.register {
+    background-color: #00bcd4;
+    color: black !important;
+}
+
+/* Mobile Menu */
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .nav-links {
+        position: absolute;
+        right: 0;
+        top: 60px;
+        background: #111;
+        flex-direction: column;
+        width: 200px;
+        padding: 20px;
+        display: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+
+    /* nav ends here */
+
+
+    .carousel {
+  position: relative;
+  width: 100%;
+  height: 50vh;
+  overflow: hidden;
+}
+
+.slides {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Buttons */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 30px;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+.prev:hover, .next:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+/* Dots */
+.dots {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin: 5px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.dot.active {
+  opacity: 1;
+}
+
+
+/* carousel ends here */
+.about {
+    padding: 80px 10%;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+}
+
+.about-container {
+    max-width: 900px;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 36px;
+    margin-bottom: 25px;
+    color: #222;
+}
+
+.about p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .about {
+        padding: 60px 5%;
+    }
+
+    .about h2 {
+        font-size: 28px;
+    }
+
+    .about p {
+        font-size: 16px;
+    }
+}
+
+
+/* about ends here */
+
+.products {
+    padding: 60px 8%;
+    background: #f5f5f5;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    background: #fff;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    transition: 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.product-card h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.price {
+    font-size: 15px;
+    color: #00bcd4;
+    font-weight: bold;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .product-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .product-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* product ends here */
+
+
+.contact {
+    padding: 70px 8%;
+    background: #f4f4f4;
+}
+
+.contact-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.contact-container {
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* Form */
+.contact-form {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.contact-form button {
+    padding: 12px;
+    border: none;
+    background: #00bcd4;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background: #0097a7;
+}
+
+/* Info + Map */
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.info-box {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.map iframe {
+    border-radius: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contact-container {
+        flex-direction: column;
+    }
+}
+
+/* ends here */
+
+
+.footer {
+    background: #111;
+    color: #fff;
+    padding-top: 50px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 0 8%;
+    gap: 30px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 220px;
+}
+
+.footer-col h3,
+.footer-col h4 {
+    margin-bottom: 15px;
+}
+
+.footer-col p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    color: #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #00bcd4;
+}
+
+/* Social Icons */
+.social-icons a {
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 18px;
+    color: #fff;
+    background: #222;
+    padding: 10px;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: #00bcd4;
+    color: #000;
+}
+
+/* Bottom */
+.footer-bottom {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 1px solid #333;
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+    }
+}
+
+
+
+
+    </style>
+
+
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">MyLogo</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#" class="btn login">Login</a></li>
+        <li><a href="#" class="btn register">Register</a></li>
+    </ul>
+
+    <div class="menu-toggle" id="menuToggle">
+        ☰
+    </div>
+</nav>
+
+
+
+
+<!-- nav ends here -->
+
+
+<div class="carousel">
+
+  <div class="slides">
+    <div class="slide active">
+      <img src="https://picsum.photos/id/1018/1920/1080" alt="Slide 1">
+    </div>
+    <div class="slide">
+      <img src="https://picsum.photos/id/1015/1920/1080" alt="Slide 2">
+    </div>
+    <div class="slide">
+      <img src="https://picsum.photos/id/1019/1920/1080" alt="Slide 3">
+    </div>
+  </div>
+
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+
+  <div class="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+</div>
+
+<!-- carousel ends here -->
+
+
+<section class="about">
+    <div class="about-container">
+        <h2>About Us</h2>
+        <p>
+            We are a passionate team dedicated to creating modern, responsive, and user-friendly web experiences. 
+            Our goal is to combine creativity with clean code to deliver websites that not only look beautiful 
+            but also perform efficiently across all devices and screen sizes.
+        </p>
+        <p>
+            With a strong focus on innovation and simplicity, we continuously improve our skills to stay updated 
+            with the latest technologies. We believe that great design and solid development work together to 
+            build digital products that truly make an impact.
+        </p>
+    </div>
+</section>
+
+
+<!-- about ends here -->
+
+<section class="products">
+    <h2 class="section-title">Featured Products</h2>
+
+    <div class="product-container">
+
+        <!-- Repeat this product card 15 times (3 rows × 5 columns) -->
+        <div class="product-card">
+            <img src="https://picsum.photos/200?1" alt="Product">
+            <h4>Wireless Headphones</h4>
+            <p class="price">$49.99</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://picsum.photos/200?2" alt="Product">
+            <h4>Smart Watch</h4>
+            <p class="price">$79.99</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://picsum.photos/200?3" alt="Product">
+            <h4>Bluetooth Speaker</h4>
+            <p class="price">$39.99</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://picsum.photos/200?4" alt="Product">
+            <h4>Gaming Mouse</h4>
+            <p class="price">$29.99</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://picsum.photos/200?5" alt="Product">
+            <h4>Backpack</h4>
+            <p class="price">$59.99</p>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="product-card">
+            <img src="https://picsum.photos/200?6" alt="Product">
+            <h4>Laptop Stand</h4>
+            <p class="price">$34.99</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://picsum.photos/200?7" alt="Product">
+            <h4>Keyboard</h4>
+            <p class="price">$24.99</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://picsum.photos/200?8" alt="Product">
+            <h4>Power Bank</h4>
+            <p class="price">$19.99</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://picsum.photos/200?9" alt="Product">
+            <h4>Camera</h4>
+            <p class="price">$299.99</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://picsum.photos/200?10" alt="Product">
+            <h4>Tablet</h4>
+            <p class="price">$199.99</p>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="product-card">
+            <img src="https://picsum.photos/200?11" alt="Product">
+            <h4>Phone Case</h4>
+            <p class="price">$14.99</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://picsum.photos/200?12" alt="Product">
+            <h4>Desk Lamp</h4>
+            <p class="price">$22.99</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://picsum.photos/200?13" alt="Product">
+            <h4>USB Hub</h4>
+            <p class="price">$18.99</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://picsum.photos/200?14" alt="Product">
+            <h4>Headset</h4>
+            <p class="price">$45.99</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://picsum.photos/200?15" alt="Product">
+            <h4>Smartphone</h4>
+            <p class="price">$499.99</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ends here -->
+
+<section class="contact">
+    <h2 class="contact-title">Contact Us</h2>
+
+    <div class="contact-container">
+
+        <!-- Contact Form -->
+        <div class="contact-form">
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="tel" placeholder="Your Phone Number" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+        <!-- Contact Info + Map -->
+        <div class="contact-info">
+            <div class="info-box">
+                <p><strong>📞 Phone:</strong> +1 234 567 890</p>
+                <p><strong>📧 Email:</strong> info@example.com</p>
+            </div>
+
+            <div class="map">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019617227601!2d-122.41941568468176!3d37.77492977975961!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c5f6f7b7b%3A0x4e4f4e4f4e4f4e4f!2sSan%20Francisco!5e0!3m2!1sen!2sus!4v1616581234567"
+                    width="100%" 
+                    height="250" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ends here -->
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Logo / About -->
+        <div class="footer-col">
+            <h3>MyWebsite</h3>
+            <p>
+                We create modern and responsive websites with clean design 
+                and powerful functionality to help your business grow online.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <p>📞 +1 234 567 890</p>
+            <p>📧 info@example.com</p>
+            <p>📍 New York, USA</p>
+        </div>
+
+        <!-- Social Media -->
+        <div class="footer-col">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 MyWebsite. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+
+
+
+
+
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+
+// nav ends here
+
+
+const slides = document.querySelector(".slides");
+const slide = document.querySelectorAll(".slide");
+const next = document.querySelector(".next");
+const prev = document.querySelector(".prev");
+const dots = document.querySelectorAll(".dot");
+
+let index = 0;
+const totalSlides = slide.length;
+
+// Update Slide Position
+function updateSlide() {
+  slides.style.transform = `translateX(-${index * 100}%)`;
+  
+  dots.forEach(dot => dot.classList.remove("active"));
+  dots[index].classList.add("active");
+}
+
+// Next Slide
+next.addEventListener("click", () => {
+  index = (index + 1) % totalSlides;
+  updateSlide();
+});
+
+// Previous Slide
+prev.addEventListener("click", () => {
+  index = (index - 1 + totalSlides) % totalSlides;
+  updateSlide();
+});
+
+// Dot Navigation
+dots.forEach((dot, i) => {
+  dot.addEventListener("click", () => {
+    index = i;
+    updateSlide();
+  });
+});
+
+// Auto Slide
+setInterval(() => {
+  index = (index + 1) % totalSlides;
+  updateSlide();
+}, 5000);
+
+</script>
+</body>
+</html>
